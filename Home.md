@@ -1,1 +1,1 @@
-SEQC Instructions
+SEQC
