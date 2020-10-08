@@ -114,12 +114,12 @@ $ ./show-ami-list.sh
         "Name": "seqc-v0.2.3-alpha.5_a1"
     },
     {
-        "ID": "ami-07ef40419e641a43c",
-        "Name": "seqc-v0.2.6_a1"
-    },
-    {
         "ID": "ami-0a4d2955fe21dee72",
         "Name": "seqc-v0.2.5_a2"
+    },
+    {
+        "ID": "ami-07ef40419e641a43c",
+        "Name": "seqc-v0.2.6_a1"
     }
 ]
 ```
