@@ -100,7 +100,7 @@ jobs:
     star-args: "runRNGseed=0"
 ```
 
-Note that you must specify which SEQC AMI (Amazon Machine Image) to use via `ami-id`. If you do not know the AMI ID, you can run `show-ami-list.sh`. The recommended AMI (as of October 7, 202) is `ami-07ef40419e641a43c`.
+Note that you must specify which SEQC AMI (Amazon Machine Image) to use via `ami-id`. If you do not know the AMI ID, you can run `show-ami-list.sh`. The recommended AMI (as of October 7, 2020) is `ami-07ef40419e641a43c`.
 
 ```bash
 $ ./show-ami-list.sh
