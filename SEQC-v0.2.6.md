@@ -158,33 +158,41 @@ $ python seqc_submit_mjobs.py \
 ```
 
 ```
-./logs/jobs.001.log
-
-SEQC: 2019-04-24 18:03:26: Created new security group: sg-0bea8fd60b2706360 (name=SEQC-7236908).
-SEQC: 2019-04-24 18:03:27: Enabled ssh access via port 22 for security group sg-0bea8fd60b2706360
-SEQC: 2019-04-24 18:03:28: instance i-0684839987b018f94 created, waiting until running
-SEQC: 2019-04-24 18:03:44: instance i-0684839987b018f94 in running state
-SEQC: 2019-04-24 18:03:44: connecting to instance i-0684839987b018f94 via ssh
-SEQC: 2019-04-24 18:04:37: Formatting and mounting /dev/xvdf to /home/ec2-user
-SEQC: 2019-04-24 18:04:40: Successfully mounted new volume onto /home/ec2-user.
-SEQC: 2019-04-24 18:04:40: setting aws credentials.
-SEQC: 2019-04-24 18:06:12: SEQC setup complete.
-SEQC: 2019-04-24 18:06:12: instance login: ssh -i <path to your key file> ec2-user@18.232.114.70
-SEQC: 2019-04-24 18:06:12: connecting to instance i-0684839987b018f94 via ssh
---
-./logs/jobs.002.log
-
-SEQC: 2019-04-24 18:06:24: Created new security group: sg-0dc16ec0bfe3c83cf (name=SEQC-2805718).
-SEQC: 2019-04-24 18:06:25: Enabled ssh access via port 22 for security group sg-0dc16ec0bfe3c83cf
-SEQC: 2019-04-24 18:06:26: instance i-0fb1b1a8ca8f9451e created, waiting until running
-SEQC: 2019-04-24 18:06:42: instance i-0fb1b1a8ca8f9451e in running state
-SEQC: 2019-04-24 18:06:42: connecting to instance i-0fb1b1a8ca8f9451e via ssh
-SEQC: 2019-04-24 18:07:39: Formatting and mounting /dev/xvdf to /home/ec2-user
-SEQC: 2019-04-24 18:07:42: Successfully mounted new volume onto /home/ec2-user.
-SEQC: 2019-04-24 18:07:42: setting aws credentials.
-SEQC: 2019-04-24 18:09:11: SEQC setup complete.
-SEQC: 2019-04-24 18:09:11: instance login: ssh -i <path to your key file> ec2-user@3.81.41.55
-SEQC: 2019-04-24 18:09:11: connecting to instance i-0fb1b1a8ca8f9451e via ssh
+2020-10-07 20:09:10,083 - INFO - Starting...
+2020-10-07 20:09:10,086 - INFO - JOB NAME=PBMC1k-10x-v3, LOG FILE=./logs/PBMC1k-10x-v3.log
+SEQC run ten_x_v3 \
+  --ami-id ami-07ef40419e641a43c \
+  --user-tags Job:PBMC1k-10x-v3,Project:v0.2.6,Sample:PBMC1k-10x-v3 \
+  --index s3://seqc-public/genomes/hg38_long_polya/ \
+  --barcode-files s3://seqc-public/barcodes/ten_x_v3/flat/ \
+  --genomic-fastq s3://dp-lab-test/seqc/datasets/PBMC-1k-10x-v3/genomic/ \
+  --barcode-fastq s3://dp-lab-test/seqc/datasets/PBMC-1k-10x-v3/barcode/ \
+  --upload-prefix s3://dp-lab-test/seqc/datasets/PBMC-1k-10x-v3/seqc-results/ \
+  --output-prefix v0.2.6 \
+  --no-filter-low-coverage \
+  --min-poly-t 0 \
+  --email jaeyoung.chun@gmail.com \
+  --star-args runRNGseed=0
+2020-10-07 20:09:10,086 - INFO - Submitting a job...
+2020-10-07 20:09:18,550 - INFO - Cleaning up the unused security groups:
+2020-10-07 20:09:18,573 - INFO - SEQC: 2020-10-08 00:09:18: writing script to file:
+2020-10-07 20:09:18,573 - INFO - #!/bin/bash -x
+2020-10-07 20:09:18,573 - INFO -
+2020-10-07 20:09:18,573 - INFO - SEQC run ten_x_v3 --ami-id ami-07ef40419e641a43c --user-tags Job:PBMC1k-10x-v3,Project:v0.2.6,Sample:PBMC1k-10x-v3 --index s3://seqc-public/genomes/hg38_long_polya/ --barcode-files s3://seqc-public/barcodes/ten_x_v3/flat/ --genomic-fastq s3://dp-lab-test/seqc/datasets/PBMC-1k-10x-v3/genomic/ --barcode-fastq s3://dp-lab-test/seqc/datasets/PBMC-1k-10x-v3/barcode/ --upload-prefix s3://dp-lab-test/seqc/datasets/PBMC-1k-10x-v3/seqc-results/ --output-prefix v0.2.6 --no-filter-low-coverage --min-poly-t 0 --email jaeyoung.chun@gmail.com --star-args runRNGseed=0 --local --terminate
+2020-10-07 20:09:18,573 - INFO -
+2020-10-07 20:09:18,752 - INFO - SEQC: 2020-10-08 00:09:18: Created new security group: sg-0e8190b78d1e639bf (name=SEQC-1941258).
+2020-10-07 20:09:19,593 - INFO - SEQC: 2020-10-08 00:09:19: Enabled ssh access via port 22 for security group sg-0e8190b78d1e639bf
+2020-10-07 20:09:21,255 - INFO - SEQC: 2020-10-08 00:09:21: Instance i-08a1eff31d49c1631 created, waiting until running
+2020-10-07 20:09:36,528 - INFO - SEQC: 2020-10-08 00:09:36: Instance i-08a1eff31d49c1631 in running state
+2020-10-07 20:09:36,715 - INFO - SEQC: 2020-10-08 00:09:36: Connecting to instance i-08a1eff31d49c1631 via ssh
+2020-10-07 20:10:08,049 - INFO - SEQC: 2020-10-08 00:10:08: Formatting and mounting /dev/xvdf to /home/ec2-user
+2020-10-07 20:10:10,329 - INFO - SEQC: 2020-10-08 00:10:10: Successfully mounted new volume onto /home/ec2-user.
+2020-10-07 20:10:10,330 - INFO - SEQC: 2020-10-08 00:10:10: Setting aws credentials.
+2020-10-07 20:10:32,778 - INFO - SEQC: 2020-10-08 00:10:32: SEQC setup complete.
+2020-10-07 20:10:32,854 - INFO - SEQC: 2020-10-08 00:10:32: Instance login: ssh -i <path to your key file> ec2-user@3.234.220.98
+2020-10-07 20:10:32,854 - INFO - SEQC: 2020-10-08 00:10:32: Connecting to instance i-08a1eff31d49c1631 via ssh
+2020-10-07 20:10:33,871 - INFO -
+2020-10-07 20:10:33,871 - INFO - DONE.
 ```
 
 ## Single-Nucleus RNA Sequencing
